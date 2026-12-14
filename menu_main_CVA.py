@@ -2,6 +2,9 @@
 
 import matplotlib.pyplot as plt
 
+picos = [] #lista vazia para juntar picos
+
+
 fs = 250 #frequência de amostragem, em Hz
 dt = 1/fs #intervalo de tempo entre amostras, em s (dá 0,004s)
 
@@ -57,11 +60,11 @@ def ampliar(sinal,t):
     if len(sinal) == 0:                                             #igual à função V - só corre se for carregado o ficheiro antes
         print("Carregue primeiro o ficheiro!!")
     else:
-        t_inicial = float(input("Insira o tempo inicial (s): "))    # vai guardar os valores do sinal dentro do intervalo
-        t_final = float(input("Insira o tempo final (s): "))        # vai guardar os instantes de tempo correspondentes
+        t_inicial = float(input("Insira o tempo inicial (s): "))    
+        t_final = float(input("Insira o tempo final (s): "))
 
-        sinal_parcial = []
-        tempo_parcial = []
+        sinal_parcial = []                                          # vai guardar os valores do sinal dentro do intervalo
+        tempo_parcial = []                                          # vai guardar os instantes de tempo correspondentes
 
         for i in range(len(t)):                                 #percorre todo os instantes de tempo
             if t[i] >= t_inicial and t[i] <= t_final:           #se o instante etsiver dentro do intervalo de tempo:
@@ -75,3 +78,58 @@ def ampliar(sinal,t):
         plt.ylabel("mV")
         plt.grid()
         plt.show()
+
+
+def menu():
+    print()
+    print("(C)arregar ficheiro")
+    print("(V)isualizar o sinal")
+    print("(A)mpliar")
+    print("(D)eteção de batimentos")
+    print("(F)requência cardíaca")
+    print("(G)ravar batimentos")
+    print("(I)rregularidades nos batimentos")
+    print("(T)erminar")
+    op = input("opção? ").strip().upper()   # converte para maiúsculas
+    return op
+
+def main():
+    sinal = []      #valores do ECG já carregados
+    t = []          #instantes de tempo correspondentes
+    picos = []      #picos R detetados 
+    op = ""
+    while op != "T":
+        op = menu()
+        if op =="T":
+            print("Fim.")
+
+        elif op == "C":
+            sinal_novo, t_novo = carregar_ficheiro("ecg.csv")
+            if len(sinal_novo) > 0:         #só substitui se o carregamento correu bem
+                sinal = sinal_novo
+                t = t_novo
+                picos = []                  #os picos antigos pertenciam ao sinal anterior
+
+        elif op == "V":
+            visualizar_sinal(sinal,t)
+
+        elif op == "A":
+            ampliar(sinal,t)
+
+        elif op == "D":
+            detetar_batimentos(sinal,t)
+
+        elif op == "F":
+            frequencia_cardiaca(msg, minimo=None, maximo=None)
+
+        elif op == "G":
+            gravar_batimentos(t, picos, nome="batimentos.txt")
+
+        elif op == "I":
+            irregularidades(sinal,t,picos)
+        
+        else:
+            print("Opção inválida!")
+
+
+main()
