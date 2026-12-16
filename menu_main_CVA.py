@@ -80,6 +80,131 @@ def ampliar(sinal,t):
         plt.show()
 
 
+# parte C
+hora_inicial = 10*3600 + 15*60      # hora de início (10h 15m 00,000s) em segundos desde a meia-noite
+
+# função auxiliar para calcular intervalos RR (em segundos) entre picos R consecutivos
+# recebe as listas t e picos (índices) e devolve a lista rr
+def calcular_rr(t, picos):
+    rr = []                                         # lista vazia para juntar os intervalos RR
+    for i in range(len(picos) - 1):                 # percorre até ao penúltimo pico
+        intervalo = t[picos[i + 1]] - t[picos[i]]   # diferença de tempo entre o pico seguinte e o atual
+        rr.append(intervalo)                        # juntar intervalo ao fim da lista
+    return rr
+
+
+# (F) função frequência cardíaca, calcula FC média, mínima e máxima + mostrar histograma dos RR
+def frequencia_cardiaca(t, picos):
+    if len(picos) == 0:                                       # testa se os picos já foram detetados
+        print("Necessário detetar os batimentos primeiro!")   # obriga a detetar os batimentos antes
+    elif len(picos) < 2:                                      # precisamos de pelo menos 2 picos para haver 1 intervalo RR
+        print("São necessários pelo menos 2 picos para calcular a frequência cardíaca.")
+    else:
+        rr = calcular_rr(t, picos)                  # obter lista de intervalos RR
+
+        media_rr = sum(rr) / len(rr)                # média dos intervalos RR
+        fc_media = 60 / media_rr                    # frequência cardíaca média (bpm)
+        fc_min = 60 / max(rr)                       # maior intervalo RR corresponde à menor FC
+        fc_max = 60 / min(rr)                       # menor intervalo RR corresponde à maior FC
+
+        print(f"FC média: {fc_media:.1f} bpm")
+        print(f"FC mínima: {fc_min:.1f} bpm")
+        print(f"FC máxima: {fc_max:.1f} bpm")
+
+
+        n_classes = ler_inteiro("Insira o número de classes para o histograma: ", minimo=1) # ler número classes hitograma
+
+        # fazer figura 3 (histograma dos intervalos RR)
+
+        plt.figure(figsize=(12, 4))
+        plt.hist(rr, bins=n_classes, edgecolor="black")
+        plt.title(f"FC média {fc_media:.0f} bpm")
+        plt.xlabel("Intervalo RR (s)")
+        plt.ylabel("N.º de batimentos")
+        plt.grid()
+        plt.show()
+
+
+# função auxiliar para convertermos segundos desde o início do registo para o formato "hh:mm:ss.sss"
+def formatar_hora(segundos):
+    total_segundos = hora_inicial + segundos      # soma os segundos contados às 10h 15m 00s
+    total_ms = int(total_segundos * 1000)         # converte para milissegundos (inteiros para evitar erros de arredondamento)
+
+    ms = total_ms % 1000                          
+    segundos_int = total_ms // 1000               
+
+    horas = (segundos_int // 3600) % 24           # horas (0 a 23  a 00:00 é no 0 e não no 24)
+    minutos = (segundos_int % 3600) // 60         # minutos (0 a 59)
+    segs = segundos_int % 60                      # segundos (0 a 59)
+
+    return f"{horas:02d}:{minutos:02d}:{segs:02d}.{ms:03d}"
+
+
+# (G) gravar no ficheiro a hora de cada pico R e o intervalo RR até ao pico anterior
+def gravar_batimentos(t, picos, nome="batimentos.txt"):
+    if len(picos) == 0:                                        # testar se os picos já foram detetados
+        print("Necessário detetar os batimentos primeiro!")
+    else:
+        rr = calcular_rr(t, picos)                             # calcular intervalos RR
+
+        with open(nome, "w") as f:                             # abrir ficheiro em modo escrita (write)
+            for i in range(len(picos)):                        # percorrer todos os picos detetados
+                hora_str = formatar_hora(t[picos[i]])
+                if i == 0:                                     # primeiro pico não tem pico anterior
+                    f.write(f"{hora_str}\t-\n")                # TAB (\t), por - por não haver pico anterior e (\n) para mudar de linha
+                else:                                          # restantes usam o intervalo RR correspondente (índice i - 1)
+                    f.write(f"{hora_str}\t{rr[i - 1]:.3f}\n")  # TAB (\t), intervalo RR com 3 casas decimais e (\n) para mudar de linha
+
+        print(f"Foram gravadas {len(picos)} linhas em {nome}")
+
+
+# (I) opcional para detetar irregularidades (RR difere mais de 20% da média dos 5 anteriores)
+def irregularidades(sinal, t, picos):
+    if len(picos) == 0:                                       # testar se os picos já foram detetados
+        print("Necessário detetar os batimentos primeiro!")
+    elif len(picos) < 7:                                      # precisa de pelo menos 6 intervalos RR (7 picos)
+        print("São necessários pelo menos 7 picos para detetar irregularidades.")
+    else:
+        rr = calcular_rr(t, picos)
+
+        t_normais = []                              # tempos dos batimentos normais
+        v_normais = []                              # valores em mV dos batimentos normais
+        t_irreg = []                                # tempos dos batimentos irregulares
+        v_irreg = []                                # valores em mV dos batimentos irregulares
+
+        # primeiros 6 picos (índice 0 a 5) não têm 5 intervalos RR anteriores por isso consideramos normais
+        for i in range(6):
+            idx = picos[i]
+            t_normais.append(t[idx])
+            v_normais.append(sinal[idx])
+
+        # percorrer intervalos RR a partir do 6.º intervalo (índice i = 5)
+        for i in range(5, len(rr)):
+            media_5 = sum(rr[i - 5 : i]) / 5          # média dos 5 intervalos RR anteriores
+            idx_atual = picos[i + 1]                  # índice pico no fim do intervalo rr[i]
+
+            if abs(rr[i] - media_5) > 0.2 * media_5:  # ver se RR atual - média dos 5 anteriores é superior a 20% dessa média
+                t_irreg.append(t[idx_atual])          # guardar tempo do batimento irregular
+                v_irreg.append(sinal[idx_atual])      # guardar valor em mV do batimento irregular
+                print(f"Batimento irregular às {formatar_hora(t[idx_atual])}")
+            else:
+                t_normais.append(t[idx_atual])
+                v_normais.append(sinal[idx_atual])
+
+        print(f"Total de batimentos irregulares: {len(t_irreg)}")
+
+        # desenhar gráfico com picos normais a verde e irregulares a vermelho
+        plt.figure(figsize=(12, 4))
+        plt.plot(t, sinal, linewidth=0.6, label="Sinal ECG")
+        plt.plot(t_normais, v_normais, "gv", label="Batimentos normais")
+        plt.plot(t_irreg, v_irreg, "rv", label="Batimentos irregulares")
+        plt.title("Batimentos irregulares")
+        plt.xlabel("Tempo (s)")
+        plt.ylabel("mV")
+        plt.legend()
+        plt.grid()
+        plt.show()
+
 def menu():
     print()
     print("(C)arregar ficheiro")
@@ -120,7 +245,7 @@ def main():
             detetar_batimentos(sinal,t)
 
         elif op == "F":
-            frequencia_cardiaca(msg, minimo=None, maximo=None)
+            frequencia_cardiaca(t,picos)
 
         elif op == "G":
             gravar_batimentos(t, picos, nome="batimentos.txt")
