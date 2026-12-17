@@ -1,5 +1,4 @@
 
-
 import matplotlib.pyplot as plt
 
 picos = [] #lista vazia para juntar picos
@@ -78,6 +77,52 @@ def ampliar(sinal,t):
         plt.ylabel("mV")
         plt.grid()
         plt.show()
+
+# parte B
+
+# (D) - função detetar batimentos (picos R = máximos locais)
+# considerar apenas picos separados >= 0.2s
+# assinalar picos com marcadores
+
+def detetar_batimentos(sinal,t):
+    
+    if len(sinal) == 0:                                        
+        print("Carregue primeiro o ficheiro!!")
+
+    else:
+        limiar = ler_float("Limiar (mV): ") 
+
+        picos = []
+        for i in range(1, len(sinal)-1):
+
+            if sinal[i] > sinal[i-1] and sinal[i] > sinal[i+1] and sinal[i] > limiar:  # máximo local, maior que o sinal anterior e o seguinte
+
+                if len(picos) == 0:
+                    picos.append(i)
+
+                elif t[i] - t[picos[-1]] >= 0.2:
+                    picos.append(i)
+
+                else:  # está a menos de 0,2 s do último pico: ficar com o maior
+                    if sinal[i] > sinal[picos[-1]]: 
+                        picos[-1] = i
+
+        print(f"Foram detetados {len(picos)} picos.")
+
+        tempos_picos = [t[i] for i in picos]
+        valores_picos = [sinal[i] for i in picos]
+
+        plt.figure(figsize=(12, 4))
+        plt.plot(t, sinal, linewidth=0.6)               # mostra o sinal inteiro
+        plt.plot(tempos_picos, valores_picos, "rv")     # desenha triângulos vermelhos nos picos
+        plt.title("Picos R detetados (primeiros 10 segundos)")                             
+        plt.xlabel("Tempo (s)")
+        plt.ylabel("mV")
+        plt.grid()
+        plt.xlim(0, 10)     # apenas mostra valores de t entre 0 e 10 s
+        plt.show()
+
+        return picos
 
 
 # parte C
@@ -205,6 +250,52 @@ def irregularidades(sinal, t, picos):
         plt.grid()
         plt.show()
 
+# funções para validar os dados do utilizador
+# ler_inteiro e ler_ float: ciclos que repetem o input até o valor ser válido
+def ler_float(msg, minimo=None, maximo=None):
+    
+    while True:
+        texto = input(msg).strip().replace(",", ".")   # aceita 0,5 e 0.5
+
+        try:
+            valor = float(texto)
+
+        except ValueError:
+            print("Valor inválido: introduza um número!")
+            continue
+
+        if minimo is not None and valor < minimo:
+            print(f"O valor tem de ser pelo menos {minimo}.")
+
+        elif maximo is not None and valor > maximo:
+
+            print(f"O valor tem de ser no máximo {maximo}.")
+
+        else:
+            return valor
+
+def ler_inteiro(msg, minimo=None, maximo=None):
+
+    while True:
+        texto = input(msg).strip()    # strip() remove espaços antes e depois do texto introduzido
+
+        try:
+            valor = int(texto)
+
+        except ValueError:
+            print("Valor inválido: introduza um número inteiro!")
+            continue
+
+        if minimo is not None and valor < minimo:
+            print(f"O valor tem de ser pelo menos {minimo}.")
+
+        elif maximo is not None and valor > maximo:
+
+            print(f"O valor tem de ser no máximo {maximo}.")
+            
+        else:
+            return valor
+
 def menu():
     print()
     print("(C)arregar ficheiro")
@@ -242,7 +333,7 @@ def main():
             ampliar(sinal,t)
 
         elif op == "D":
-            detetar_batimentos(sinal,t)
+            picos = detetar_batimentos(sinal,t)
 
         elif op == "F":
             frequencia_cardiaca(t,picos)
