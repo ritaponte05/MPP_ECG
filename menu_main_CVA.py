@@ -1,11 +1,10 @@
 
 import matplotlib.pyplot as plt
 
-picos = [] #lista vazia para juntar picos
-
-
 fs = 250 #frequência de amostragem, em Hz
 dt = 1/fs #intervalo de tempo entre amostras, em s (dá 0,004s)
+
+hora_inicial = 10*3600 + 15*60      # hora de início (10h 15m 00,000s) em segundos desde a meia-noite
 
 # ----- Funções -----
 
@@ -32,7 +31,7 @@ def carregar_ficheiro(nome):
     for i in range(len(sinal)):                     #posição de cada amostra
         t.append(i * dt)                            # a amostra i foi medida no instante i * 0,004s (dt)
 
-    print(f" {len(sinal)} amostras carregadas") #NÃO SEI SE FAZ SENTIDO MANTER ISTO
+    print(f" {len(sinal)} amostras carregadas")
     return sinal, t
 
 # (V) - função para desenhar o ECG completo e indica a duração total do registo
@@ -59,26 +58,30 @@ def ampliar(sinal,t):
     if len(sinal) == 0:                                             #igual à função V - só corre se for carregado o ficheiro antes
         print("Carregue primeiro o ficheiro!!")
     else:
-        t_inicial = float(input("Insira o tempo inicial (s): "))    
-        t_final = float(input("Insira o tempo final (s): "))
+        duracao = len(sinal) * dt # duração total para limitar os valores aceites
 
-        sinal_parcial = []                                          # vai guardar os valores do sinal dentro do intervalo
-        tempo_parcial = []                                          # vai guardar os instantes de tempo correspondentes
+        t_inicial = ler_float("Insira o tempo inicial (s): ", minimo=0, maximo=duracao) #valida os valores introduzidos
+        t_final = ler_float("Insira o tempo final (s): ", minimo=0, maximo=duracao)
 
-        for i in range(len(t)):                                 #percorre todo os instantes de tempo
-            if t[i] >= t_inicial and t[i] <= t_final:           #se o instante etsiver dentro do intervalo de tempo:
-                tempo_parcial.append(t[i])                      #guarda esse instante
-                sinal_parcial.append(sinal[i])                  #e o valor do sinal correspondente
+        if t_inicial >= t_final:                                    # intervalo sem sentido: não desenha
+            print("O tempo inicial tem de ser menor que o tempo final.")
+        else:
+            sinal_parcial = []                                      # vai guardar os valores do sinal dentro do intervalo
+            tempo_parcial = []                                      # vai guardar os instantes de tempo correspondentes
+
+            for i in range(len(t)):                                 #percorre todo os instantes de tempo
+                if t[i] >= t_inicial and t[i] <= t_final:           #se o instante etsiver dentro do intervalo de tempo:
+                    tempo_parcial.append(t[i])                      #guarda esse instante
+                    sinal_parcial.append(sinal[i])                  #e o valor do sinal correspondente
     
-        plt.figure(figsize=(12, 4))
-        plt.plot(tempo_parcial, sinal_parcial, linewidth=0.6)   #desenha só a parte escolhida
-        plt.title("ECG ampliado")                               # já não é o ECG completo, é apenas uma porção ampliada
-        plt.xlabel("Tempo (s)")
-        plt.ylabel("mV")
-        plt.grid()
-        plt.show()
+            plt.figure(figsize=(12, 4))
+            plt.plot(tempo_parcial, sinal_parcial, linewidth=0.6)   #desenha só a parte escolhida
+            plt.title("ECG ampliado")                               # já não é o ECG completo, é apenas uma porção ampliada
+            plt.xlabel("Tempo (s)")
+            plt.ylabel("mV")
+            plt.grid()
+            plt.show()
 
-# parte B
 
 # (D) - função detetar batimentos (picos R = máximos locais)
 # considerar apenas picos separados >= 0.2s
@@ -88,6 +91,7 @@ def detetar_batimentos(sinal,t):
     
     if len(sinal) == 0:                                        
         print("Carregue primeiro o ficheiro!!")
+        return [] #devolve uma lista vazia em vez de None
 
     else:
         limiar = ler_float("Limiar (mV): ") 
@@ -123,10 +127,6 @@ def detetar_batimentos(sinal,t):
         plt.show()
 
         return picos
-
-
-# parte C
-hora_inicial = 10*3600 + 15*60      # hora de início (10h 15m 00,000s) em segundos desde a meia-noite
 
 # função auxiliar para calcular intervalos RR (em segundos) entre picos R consecutivos
 # recebe as listas t e picos (índices) e devolve a lista rr
