@@ -103,7 +103,7 @@ def detetar_batimentos(sinal,t):
                 if len(picos) == 0:
                     picos.append(i)   # caso a lista estiver vazia, primeiro pico a ser guardado
 
-                elif t[i] - t[picos[-1]] >= 0.2:  # está a mais de 0.02s do pico último pico guardado
+                elif t[i] - t[picos[-1]] >= 0.2:  # está a mais de 0.2s do pico último pico guardado
                     picos.append(i)
 
                 else:  # está a menos de 0,2 s do último pico logo pertence ao mesmo batimento porque pode ter mais do que um max. local
@@ -266,10 +266,10 @@ def ler_float(msg, minimo=None, maximo=None):
             print("Valor inválido: introduza um número real!")
             continue                 # volta ao início do ciclo e pede outra vez para inserir um valor
 
-        if minimo is not None and valor < minimo:      # se não houver mínimo e se o valor for menor do que o mínimo indicado
+        if minimo is not None and valor < minimo:      # se houver mínimo e se o valor for menor do que o mínimo indicado
             print(f"O valor tem de ser pelo menos {minimo}.")
 
-        elif maximo is not None and valor > maximo:     # se não houver mínimo e se o valor é maior do que o máximo indicado
+        elif maximo is not None and valor > maximo:     # se houver mínimo e se o valor é maior do que o máximo indicado
 
             print(f"O valor tem de ser no máximo {maximo}.")
 
