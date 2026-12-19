@@ -22,7 +22,7 @@ def carregar_ficheiro(nome):
                     if v == "":                     #ignora textos vazios
                         continue                    #passa logo ao valor seguinte
                     else:
-                        sinal.append(float(v))      # converte a string en número, e junta ao fim da lista
+                        sinal.append(float(v))      # converte a string em número, e junta ao fim da lista
     
     except FileNotFoundError:                       # se o ficheiro não existir, python dá este erro
         print("Ficheiro não encontrado: ", nome)    
@@ -86,29 +86,28 @@ def ampliar(sinal,t):
 # (D) - função detetar batimentos (picos R = máximos locais)
 # considerar apenas picos separados >= 0.2s
 # assinalar picos com marcadores
-
 def detetar_batimentos(sinal,t):
     
-    if len(sinal) == 0:                                        
+    if len(sinal) == 0:         # se lista estiver vazia, ficheiro ainda não foi carregado                               
         print("Carregue primeiro o ficheiro!!")
         return [] #devolve uma lista vazia em vez de None
 
     else:
         limiar = ler_float("Limiar (mV): ") 
 
-        picos = []
+        picos = []     # guarda as posições dos picos R
         for i in range(1, len(sinal)-1):
 
-            if sinal[i] > sinal[i-1] and sinal[i] > sinal[i+1] and sinal[i] > limiar:  # máximo local, maior que o sinal anterior e o seguinte
+            if sinal[i] > sinal[i-1] and sinal[i] > sinal[i+1] and sinal[i] > limiar:  # máximo local, maior que o sinal anterior e o seguinte e acima do limiar
 
                 if len(picos) == 0:
+                    picos.append(i)   # caso a lista estiver vazia, primeiro pico a ser guardado
+
+                elif t[i] - t[picos[-1]] >= 0.2:  # está a mais de 0.02s do pico último pico guardado
                     picos.append(i)
 
-                elif t[i] - t[picos[-1]] >= 0.2:
-                    picos.append(i)
-
-                else:  # está a menos de 0,2 s do último pico: ficar com o maior
-                    if sinal[i] > sinal[picos[-1]]: 
+                else:  # está a menos de 0,2 s do último pico logo pertence ao mesmo batimento porque pode ter mais do que um max. local
+                    if sinal[i] > sinal[picos[-1]]:    # fica só o maior dos dois (se o novo for maior, substitui o último)
                         picos[-1] = i
 
         print(f"Foram detetados {len(picos)} picos.")
@@ -255,34 +254,37 @@ def irregularidades(sinal, t, picos):
 def ler_float(msg, minimo=None, maximo=None):
     
     while True:
-        texto = input(msg).strip().replace(",", ".")   # aceita 0,5 e 0.5
+        # strip() remove espaços no início e fim
+        # replace(",",".") troca a vírgula pelo ponto, utilizador pode escrever 0.5 ou 0,5
+        texto = input(msg).strip().replace(",", ".") 
+     
 
         try:
-            valor = float(texto)
+            valor = float(texto)     # caso o utilizador inserir algo que não seja um float dá ValueError
 
-        except ValueError:
-            print("Valor inválido: introduza um número!")
-            continue
+        except ValueError:        
+            print("Valor inválido: introduza um número real!")
+            continue                 # volta ao início do ciclo e pede outra vez para inserir um valor
 
-        if minimo is not None and valor < minimo:
+        if minimo is not None and valor < minimo:      # se não houver mínimo e se o valor for menor do que o mínimo indicado
             print(f"O valor tem de ser pelo menos {minimo}.")
 
-        elif maximo is not None and valor > maximo:
+        elif maximo is not None and valor > maximo:     # se não houver mínimo e se o valor é maior do que o máximo indicado
 
             print(f"O valor tem de ser no máximo {maximo}.")
 
         else:
-            return valor
+            return valor       # caso o número inserido seja válido e esteja dentro dos limites
 
-def ler_inteiro(msg, minimo=None, maximo=None):
+def ler_inteiro(msg, minimo=None, maximo=None):   # tem a mesma estrutura que a função acima mas é dedicada a ler números inteiros, em vez de reais
 
     while True:
-        texto = input(msg).strip()    # strip() remove espaços antes e depois do texto introduzido
+        texto = input(msg).strip()
 
         try:
             valor = int(texto)
 
-        except ValueError:
+        except ValueError:   
             print("Valor inválido: introduza um número inteiro!")
             continue
 
@@ -333,7 +335,7 @@ def main():
             ampliar(sinal,t)
 
         elif op == "D":
-            picos = detetar_batimentos(sinal,t)
+            picos = detetar_batimentos(sinal,t)   # necessário guardar a variável dos picos, para conseguir correr a opção F e G
 
         elif op == "F":
             frequencia_cardiaca(t,picos)
