@@ -1,0 +1,33 @@
+
+Ana Rita Ponte; 124704
+Joana...
+Maria...
+
+## Ferramentas utilizadas
+ChatGPT (OpenAI) e Gemini (Google).
+
+
+## Prompts e respostas
+Ferramenta: 
+
+Prompt: [Inserir o pedido original efetuado à ferramenta]
+
+Resposta: [Inserir a resposta integral ou a ligação de partilha da conversa]
+
+Parte do projeto: [Opção do menu ou nome da função]
+
+Aproveitamento: [Indicar de que forma a resposta contribuiu para o desenvolvimento ou compreensão do código]
+
+Alterações: [Descrever as adaptações ou correções efetuadas pelo grupo, caso existam]
+
+Repetir esta estrutura para cada interação realizada.
+
+## Reflexão crítica
+As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
+e como apoio ao desenvolvimento do miniprojeto. As mesmas foram utilizadas para o esclarecimento de dúvidas, 
+a compreensão de conceitos de programação e a organização do código. As respostas obtidas foram analisadas criticamente, 
+tendo em consideração os conteúdos abordados nas aulas e os requisitos do enunciado. 
+Uma das limitações identificadas foi [indicar uma limitação ou erro efetivamente encontrado]. 
+Para ultrapassar esta dificuldade, o grupo [descrever a correção efetuada].
+A utilização destas ferramentas permitiu consolidar conhecimentos e compreender
+melhor o funcionamento das soluções implementadas.
