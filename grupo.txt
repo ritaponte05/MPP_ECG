@@ -1,10 +1,10 @@
 
 Ana Rita Ponte; 124704
 Joana...
-Maria...
+Maria Ferreira; 124805
 
 ## Ferramentas utilizadas
-ChatGPT (OpenAI) e Gemini (Google).
+ChatGPT (OpenAI), Gemini (Google) e Claude.
 
 
 ## Prompts e respostas
@@ -21,6 +21,36 @@ Aproveitamento: [Indicar de que forma a resposta contribuiu para o desenvolvimen
 Alterações: [Descrever as adaptações ou correções efetuadas pelo grupo, caso existam]
 
 --
+
+Ferramenta: Claude (Opus 5.5)
+
+Prompt: "Dá me uma divisão de trabalho em 3 partes, uma para cada pessoa, de forma a que cada pessoa possa
+trabalhar o mais independente possível, se for preciso decidir alguma coisa no início indica isso também.
+
+Resposta: Preparei a divisão do trabalho, pensada para que cada pessoa avance sem esperar pelas outras:
+•⁠  ⁠Pessoa A: menu, carregar, visualizar e ampliar.
+•⁠  ⁠Pessoa B: deteção de batimentos e validação das entradas.
+•⁠  ⁠Pessoa C: frequência cardíaca, histograma, gravação e irregularidades.
+Antes de começarem, combinem o contrato comum: os nomes e tipos de sinal, t e picos, as assinaturas das
+funções e a organização dos ficheiros. Com isso fechado, a junção no fim deve ser simples.
+
+Parte do projeto: planeamento e divisão do trabalho;
+afeta todas as opções do menu (C, V, A, D, F, G, I) e a validação de dados.
+
+Aproveitamento: usámos o plano como base para dividir as tarefas por 3 pessoas, tentando que o trabalho fosse minimamente independente,
+e que fosse possível testar as partes "individualmente", para podemros detetar desde o inicio alguns erros/bugs iniciais:
+A: carregar, visualizar, ampliar, menu; 
+B: deteção de batimentos e validação;
+C: frequência cardíaca, gravar batimentos e irregularidades. 
+A partir desta divisão, definimos também nomes de variáveis, nomes das funções, parâmetros e o que devolvem.
+
+
+Alterações:
+ - juntámos tudo num único ficheiro em vez de vários módulos;
+ - adicionamos validações que não tínhamos considerado incialmente (como aceitar ",", no ler_float,
+ verificar se há pelo menos 2 picos em frequencia_cardiaca e  verifica se há pelo menos 7 em irregularidades.)
+
+ --
 
 Ferramenta: Gemini
 
@@ -71,7 +101,7 @@ vermelhos para distinguir visualmente os batimentos.
 
 Ferramenta: Claude
 
-Prompt: 'Porque é que a opção G e F não estão a gravar os picos/batimentos da opção D?
+Prompt: "Porque é que a opção G e F não estão a gravar os picos/batimentos da opção D?"
 
 Resposta: 'O problema está no main, na opção D. A função devolve picos, mas tu não guardas o resultado.
 Por isso a variável picos do main continua a [], e as opções F, G e I dizem "Necessário detetar os batimentos primeiro!".
@@ -84,6 +114,25 @@ devolvida pela função detetar_batimentos().
 
 Alterações: A chamada da função foi substituída por picos = detetar_batimentos(sinal, t)
 
+--
+
+Ferramenta: Claude (sonnet 5.5)
+
+Prompt: "com o ficheiro que nos é dado, está errado usar o int, em vez de round?"
+
+Resposta: Não, com o ficheiro verdadeiro o int não está errado. Calculei a hora de cada 
+uma das 45 000 amostras do teu ecg.csv, e tanto o int como o round dão exatamente o milissegundo 
+certo em todas (0 erros). O batimentos.txt ficou idêntico com as duas versões.
+
+Parte do projeto: função formatar_hora
+
+Aproveitamento: A resposta confirmou que, com o ficheiro ecg.csv fornecido, o int em formatar_hora
+não produz erros: foram testadas as 45 000 amostras e todas dão o milissegundo correto, tanto com int 
+como com round.
+
+Alterações: não realizamos alterações, após a verificação da resposta da IA
+
+--
 
 ## Reflexão crítica
 As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
@@ -93,4 +142,16 @@ tendo em consideração os conteúdos abordados nas aulas e os requisitos do enu
 Uma das limitações identificadas foi [indicar uma limitação ou erro efetivamente encontrado]. 
 Para ultrapassar esta dificuldade, o grupo [descrever a correção efetuada].
 A utilização destas ferramentas permitiu consolidar conhecimentos e compreender
-melhor o funcionamento das soluções implementadas.
+melhor o funcionamento das soluções implementadas.  
+
+##Reflexão crítica (proposta maria)
+As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
+e como apoio ao desenvolvimento do miniprojeto. 
+O Claude ajudou a planear a divisão do trabalho, a definir as funções e os parâmetros e a encontrar
+um erro de integração (o resultado de detetar_batimentos não era guardado no main), e o Gemini
+esclareceu dúvidas sobre os índices dos picos e dos intervalos RR e sobre o plt.hist. As respostas
+tiveram limitações e erros: o plano inicial não previa casos limite (número mínimo de picos em F e I,
+vírgula decimal em ler_float) e o Claude apresentou a troca de int por round em formatar_hora como
+correção, admitindo só depois de o questionarmos que era uma precaução. Por isso, acrescentámos
+essas validações, juntámos os módulos num só ficheiro e, após testar com o ficheiro real, mantivemos
+o int. O programa, corrido com o ecg.csv, deu [nº] picos e FC média de [valor] bpm (Figura 3: 66 bpm).
