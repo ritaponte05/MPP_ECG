@@ -8,7 +8,7 @@ ChatGPT (OpenAI) e Gemini (Google).
 
 
 ## Prompts e respostas
-Ferramenta: 
+Ferramenta:
 
 Prompt: [Inserir o pedido original efetuado à ferramenta]
 
@@ -20,7 +20,70 @@ Aproveitamento: [Indicar de que forma a resposta contribuiu para o desenvolvimen
 
 Alterações: [Descrever as adaptações ou correções efetuadas pelo grupo, caso existam]
 
-Repetir esta estrutura para cada interação realizada.
+--
+
+Ferramenta: Gemini
+
+Prompt: "Como garantir a correspondência entre os índices da lista de picos e da lista de intervalos RR, 
+sabendo que estas têm comprimentos diferentes?"
+
+Resposta: [Inserir resposta original sobre a correspondência entre os índices das listas.]
+
+Parte do projeto: calcular_rr(), gravar_batimentos() e irregularidades().
+
+Aproveitamento: Compreensão da relação entre os índices das duas listas, considerando que existe menos um intervalo RR do que o número de picos.
+
+Alterações: Utilização de range(len(picos) - 1) em calcular_rr(), de rr[i - 1] em gravar_batimentos() e de picos[i + 1] em irregularidades().
+
+--
+
+Ferramenta: Gemini
+
+Prompt: "Como tratar os casos em que não existem picos ou intervalos RR anteriores suficientes para efetuar os cálculos?"
+
+Resposta: [Inserir resposta original sobre o tratamento dos casos iniciais e o número mínimo de picos.]
+
+Parte do projeto: gravar_batimentos(), irregularidades() e frequencia_cardiaca().
+
+Aproveitamento: Compreensão da necessidade de estabelecer condições mínimas para a execução das diferentes funções, 
+evitando erros durante o processamento dos dados.
+
+Alterações: Colocação de um traço no primeiro batimento, representação dos primeiros seis picos como normais e 
+validação da existência de pelo menos sete picos para detetar irregularidades e de dois picos para calcular a frequência cardíaca.
+
+--
+
+Ferramenta: Gemini
+
+Prompt: "Como construir um histograma dos intervalos RR e representar os batimentos normais e irregulares com marcadores de cores diferentes, 
+utilizando Matplotlib?"
+
+Resposta: [Inserir resposta original sobre a utilização das funções plt.hist() e plt.plot().]
+
+Parte do projeto: frequencia_cardiaca() e irregularidades().
+
+Aproveitamento: Compreensão da utilização das funções da biblioteca Matplotlib para a representação gráfica dos dados obtidos.
+
+Alterações: Adaptação do histograma para permitir ao utilizador definir o número de classes e utilização de marcadores verdes e 
+vermelhos para distinguir visualmente os batimentos.
+
+--
+
+Ferramenta: Claude
+
+Prompt: 'Porque é que a opção G e F não estão a gravar os picos/batimentos da opção D?
+
+Resposta: 'O problema está no main, na opção D. A função devolve picos, mas tu não guardas o resultado.
+Por isso a variável picos do main continua a [], e as opções F, G e I dizem "Necessário detetar os batimentos primeiro!".
+
+Parte do projeto: função detetar_batimentos() e main()
+
+Aproveitamento: Identificação de um erro na comunicação entre as funções do programa. 
+A resposta permitiu compreender a necessidade de guardar, na função main() e a lista de picos 
+devolvida pela função detetar_batimentos().
+
+Alterações: A chamada da função foi substituída por picos = detetar_batimentos(sinal, t)
+
 
 ## Reflexão crítica
 As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
