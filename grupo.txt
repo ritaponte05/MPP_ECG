@@ -1,6 +1,6 @@
 
 Ana Rita Ponte; 124704
-Joana...
+Joana Mendes; 132413
 Maria Ferreira; 124805
 
 ## Ferramentas utilizadas
@@ -54,10 +54,9 @@ Alterações:
 
 Ferramenta: Gemini
 
-Prompt: "Como garantir a correspondência entre os índices da lista de picos e da lista de intervalos RR, 
-sabendo que estas têm comprimentos diferentes?"
+Prompt: "Como faço para garantir a correspondência entre os índices da lista de picos e da lista de intervalos RR, sendo que estas têm comprimentos diferentes?"
 
-Resposta: [Inserir resposta original sobre a correspondência entre os índices das listas.]
+Resposta: "Como cada intervalo RR é calculado entre dois picos consecutivos, a lista rr tem sempre menos um elemento do que a lista picos (len(rr) == len(picos) - 1). Para evitar erros de índice (IndexError), em calcular_rr() deves percorrer range(len(picos) - 1) e calcular t[picos[i + 1]] - t[picos[i]]. Em gravar_batimentos(), para i > 0, o intervalo anterior ao pico i está em rr[i - 1]. Em irregularidades(), ao percorrer rr com índice i, o pico correspondente ao final desse intervalo é picos[i + 1]."
 
 Parte do projeto: calcular_rr(), gravar_batimentos() e irregularidades().
 
@@ -67,28 +66,12 @@ Alterações: Utilização de range(len(picos) - 1) em calcular_rr(), de rr[i - 
 
 --
 
-Ferramenta: Gemini
-
-Prompt: "Como tratar os casos em que não existem picos ou intervalos RR anteriores suficientes para efetuar os cálculos?"
-
-Resposta: [Inserir resposta original sobre o tratamento dos casos iniciais e o número mínimo de picos.]
-
-Parte do projeto: gravar_batimentos(), irregularidades() e frequencia_cardiaca().
-
-Aproveitamento: Compreensão da necessidade de estabelecer condições mínimas para a execução das diferentes funções, 
-evitando erros durante o processamento dos dados.
-
-Alterações: Colocação de um traço no primeiro batimento, representação dos primeiros seis picos como normais e 
-validação da existência de pelo menos sete picos para detetar irregularidades e de dois picos para calcular a frequência cardíaca.
-
---
 
 Ferramenta: Gemini
 
-Prompt: "Como construir um histograma dos intervalos RR e representar os batimentos normais e irregulares com marcadores de cores diferentes, 
-utilizando Matplotlib?"
+Prompt: "Como construir um histograma dos intervalos RR e representar os batimentos normais e irregulares com marcadores de cores diferentes, utilizando Matplotlib?"
 
-Resposta: [Inserir resposta original sobre a utilização das funções plt.hist() e plt.plot().]
+Resposta: "Para o histograma dos intervalos RR em frequencia_cardiaca(), usa plt.hist(rr, bins=n_classes, edgecolor="black"), definindo também título, etiquetas dos eixos e grelha (plt.grid()). Em irregularidades(), desenha primeiro o sinal ECG completo com plt.plot(t, sinal, linewidth=0.6) e depois sobrepõe os marcadores com plt.plot(t_normais, v_normais, "gv", label="Batimentos normais") e plt.plot(t_irreg, v_irreg, "rv", label="Batimentos irregulares"), terminando com plt.legend()."
 
 Parte do projeto: frequencia_cardiaca() e irregularidades().
 
