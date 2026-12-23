@@ -4,23 +4,10 @@ Joana Mendes; 132413
 Maria Ferreira; 124805
 
 ## Ferramentas utilizadas
-ChatGPT (OpenAI), Gemini (Google) e Claude.
+Gemini (Google) e Claude.
 
 
 ## Prompts e respostas
-Ferramenta:
-
-Prompt: [Inserir o pedido original efetuado à ferramenta]
-
-Resposta: [Inserir a resposta integral ou a ligação de partilha da conversa]
-
-Parte do projeto: [Opção do menu ou nome da função]
-
-Aproveitamento: [Indicar de que forma a resposta contribuiu para o desenvolvimento ou compreensão do código]
-
-Alterações: [Descrever as adaptações ou correções efetuadas pelo grupo, caso existam]
-
---
 
 Ferramenta: Claude (Opus 5.5)
 
@@ -28,9 +15,9 @@ Prompt: "Dá me uma divisão de trabalho em 3 partes, uma para cada pessoa, de f
 trabalhar o mais independente possível, se for preciso decidir alguma coisa no início indica isso também.
 
 Resposta: Preparei a divisão do trabalho, pensada para que cada pessoa avance sem esperar pelas outras:
-•⁠  ⁠Pessoa A: menu, carregar, visualizar e ampliar.
-•⁠  ⁠Pessoa B: deteção de batimentos e validação das entradas.
-•⁠  ⁠Pessoa C: frequência cardíaca, histograma, gravação e irregularidades.
+•⁠  ⁠Pessoa A: menu, carregar, visualizar e ampliar. - Maria
+•⁠  ⁠Pessoa B: deteção de batimentos e validação das entradas. - Rita
+•⁠  ⁠Pessoa C: frequência cardíaca, histograma, gravação e irregularidades. - Joana
 Antes de começarem, combinem o contrato comum: os nomes e tipos de sinal, t e picos, as assinaturas das
 funções e a organização dos ficheiros. Com isso fechado, a junção no fim deve ser simples.
 
@@ -99,7 +86,7 @@ Alterações: A chamada da função foi substituída por picos = detetar_batimen
 
 --
 
-Ferramenta: Claude (sonnet 5.5)
+Ferramenta: Claude (Sonnet 5.5)
 
 Prompt: "com o ficheiro que nos é dado, está errado usar o int, em vez de round?"
 
@@ -115,19 +102,9 @@ como com round.
 
 Alterações: não realizamos alterações, após a verificação da resposta da IA
 
---
+-- 
 
 ## Reflexão crítica
-As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
-e como apoio ao desenvolvimento do miniprojeto. As mesmas foram utilizadas para o esclarecimento de dúvidas, 
-a compreensão de conceitos de programação e a organização do código. As respostas obtidas foram analisadas criticamente, 
-tendo em consideração os conteúdos abordados nas aulas e os requisitos do enunciado. 
-Uma das limitações identificadas foi [indicar uma limitação ou erro efetivamente encontrado]. 
-Para ultrapassar esta dificuldade, o grupo [descrever a correção efetuada].
-A utilização destas ferramentas permitiu consolidar conhecimentos e compreender
-melhor o funcionamento das soluções implementadas.  
-
-##Reflexão crítica (proposta maria)
 As ferramentas de inteligência artificial foram utilizadas como complemento à aprendizagem
 e como apoio ao desenvolvimento do miniprojeto. 
 O Claude ajudou a planear a divisão do trabalho, a definir as funções e os parâmetros e a encontrar
@@ -137,4 +114,4 @@ tiveram limitações e erros: o plano inicial não previa casos limite (número 
 vírgula decimal em ler_float) e o Claude apresentou a troca de int por round em formatar_hora como
 correção, admitindo só depois de o questionarmos que era uma precaução. Por isso, acrescentámos
 essas validações, juntámos os módulos num só ficheiro e, após testar com o ficheiro real, mantivemos
-o int. O programa, corrido com o ecg.csv, deu [nº] picos e FC média de [valor] bpm (Figura 3: 66 bpm).
+o int.
